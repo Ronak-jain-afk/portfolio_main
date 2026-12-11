@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07090D" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Ronak Jain — AI/ML Systems, Security &amp; Software</title>
+  <meta
+    name="description"
+    content="Portfolio of Ronak Jain — Developer, AI/ML Builder, and Security Enthusiast (BCA '27, Aditya Degree College, Rajahmundry)."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@300..700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="top" class="stage-root" data-theme="dark">
+    <div class="pin">
+      <!-- 1. WebGL Stage -->
+      <div
+        id="webgl-stage"
+        class="webgl-stage"
+        tabindex="0"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="12 featured engineering builds. Scroll or use arrow keys to navigate, Enter to inspect."
+      ></div>
+
+      <!-- No-WebGL Accessible Fallback Gallery -->
+      <section
+        id="fallback-gallery"
+        class="fallback-gallery"
+        hidden
+        aria-label="12 featured engineering builds"
+      ></section>
+
+      <!-- 2. Top Bar -->
+      <header class="topbar">
+        <a href="#top" class="brand-wordmark" id="brand-home">Ronak Jain</a>
+        <p class="brand-subtitle">AI/ML Systems / Cybersecurity / BCA '27</p>
+
+        <nav class="nav-cluster" aria-label="Portfolio navigation">
+          <button
+            type="button"
+            id="btn-theme"
+            class="glass-pill icon-pill"
+            aria-label="Switch to Blueprint Paper light theme"
+            aria-pressed="false"
+            title="Toggle theme"
+          >
+            <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="btn-profile"
+            class="glass-pill"
+            aria-expanded="false"
+            aria-controls="profile-drawer"
+          >
+            Profile
+          </button>
+
+          <button
+            type="button"
+            id="btn-index"
+            class="glass-pill"
+            aria-expanded="false"
+            aria-controls="index-drawer"
+          >
+            <span>Index</span>
+            <sup class="pill-sup">12/44</sup>
+          </button>
+
+          <button
+            type="button"
+            id="btn-contact"
+            class="glass-pill"
+            aria-expanded="false"
+            aria-controls="contact-popover"
+          >
+            Contact
+          </button>
+        </nav>
+
+        <!-- Anchored Contact Popover -->
+        <section
+          id="contact-popover"
+          class="contact-popover"
+          role="dialog"
+          aria-label="Contact Ronak Jain"
+          aria-hidden="true"
+          inert
+        >
+          <p class="contact-copy"></p>
+
+          <button type="button" id="btn-copy-email" class="copy-email-btn">
+            <span class="copy-email-text">ronakjain4448@gmail.com</span>
+            <span class="copy-icon-wrap" aria-hidden="true">
+              <svg class="copy-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path class="check-path" d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </span>
+          </button>
+          <span id="copy-live" class="sr-only" aria-live="polite"></span>
+
+          <div id="contact-socials" class="contact-socials"></div>
+        </section>
+      </header>
+
+      <!-- 3. Caption Block (Bottom Left) -->
+      <section class="caption-block" aria-live="polite">
+        <div class="counter-row">
+          <div class="counter-window" aria-hidden="true">
+            <div class="counter-strip" id="counter-strip"></div>
+          </div>
+          <span class="counter-total">/ 12</span>
+        </div>
+
+        <div class="meta-stack" id="meta-stack"></div>
+
+        <p class="scroll-hint" id="scroll-hint">
+          Scroll or drag to orbit, click a card to inspect
+        </p>
+
+        <div class="title-stack" id="title-stack"></div>
+      </section>
+
+      <!-- 4. Edge Telemetry Meter -->
+      <aside class="telemetry-meter" aria-label="Project slot indicator">
+        <div class="meter-ticks" id="meter-ticks"></div>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" id="meter-fill"></div>
+        </div>
+      </aside>
+
+      <!-- 5. Follow Pill -->
+      <div class="follow-pill" id="follow-pill" aria-hidden="true">
+        <span class="follow-dot" id="follow-dot"></span>
+        <span class="follow-name" id="follow-name"></span>
+        <span class="follow-action">Inspect</span>
+      </div>
+
+      <!-- 6. Case-Study Dossier -->
+      <div
+        id="case-dossier"
+        class="case-dossier"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-title"
+        aria-hidden="true"
+        inert
+      >
+        <div class="case-backdrop" data-close-case></div>
+        <div class="case-slot" id="case-slot" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          id="case-close"
+          class="case-close"
+          aria-label="Close case study"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+
+        <article class="case-panel" id="case-panel">
+          <div class="case-stagger case-eyebrow" style="--stagger: 0">
+            <span id="case-eyebrow-text"></span>
+          </div>
+          <h2 class="case-stagger case-title" id="case-title" style="--stagger: 1"></h2>
+          <p class="case-stagger case-oneliner" id="case-oneliner" style="--stagger: 2"></p>
+          <p class="case-stagger case-copy" id="case-copy" style="--stagger: 3"></p>
+
+          <div class="case-stagger case-stats" style="--stagger: 4">
+            <div class="stat-cell">
+              <div class="stat-val" id="case-stat-1-val"></div>
+              <div class="stat-lbl" id="case-stat-1-lbl"></div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val" id="case-stat-2-val"></div>
+              <div class="stat-lbl" id="case-stat-2-lbl"></div>
+            </div>
+          </div>
+
+          <div class="case-stagger case-meta-rows" style="--stagger: 5">
+            <div class="meta-row">
+              <span class="meta-k">Highlights</span>
+              <span class="meta-v" id="case-highlights"></span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Stack</span>
+              <span class="meta-v" id="case-stack"></span>
+            </div>
+          </div>
+
+          <div class="case-stagger case-actions" style="--stagger: 6">
+            <div class="case-links" id="case-links"></div>
+            <div class="case-nav-arrows">
+              <button type="button" id="case-prev" class="glass-circle" aria-label="Previous build">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" id="case-next" class="glass-circle" aria-label="Next build">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 7. Profile & Research Drawer -->
+      <div
+        id="profile-drawer"
+        class="overlay-host profile-host"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-heading"
+        aria-hidden="true"
+        inert
+      >
+        <div class="drawer-backdrop" data-close-overlay></div>
+        <aside class="drawer-surface profile-surface">
+          <div class="drawer-header">
+            <span class="drawer-eyebrow">Profile / Research / Stack</span>
+            <button type="button" class="drawer-close" data-close-overlay aria-label="Close profile drawer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="drawer-scroll" id="profile-body"></div>
+        </aside>
+      </div>
+
+      <!-- 8. Index & 44-Repo Archive Drawer -->
+      <div
+        id="index-drawer"
+        class="overlay-host index-host"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="index-heading"
+        aria-hidden="true"
+        inert
+      >
+        <div class="drawer-backdrop" data-close-overlay></div>
+        <aside class="drawer-surface index-surface">
+          <div class="drawer-header">
+            <h2 id="index-heading" class="sr-only">Project Index and Repository Archive</h2>
+            <div class="segmented-tabs" role="tablist" aria-label="Index views">
+              <button
+                type="button"
+                role="tab"
+                id="tab-featured"
+                class="seg-tab is-active"
+                aria-selected="true"
+                aria-controls="panel-featured"
+              >
+                Featured (12)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-archive"
+                class="seg-tab"
+                aria-selected="false"
+                aria-controls="panel-archive"
+              >
+                All Repos (44)
+              </button>
+            </div>
+            <button type="button" class="drawer-close" data-close-overlay aria-label="Close index drawer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="drawer-scroll" id="index-body"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

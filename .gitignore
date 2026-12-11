@@ -1,0 +1,7 @@
+prompt.md
+.DS_Store
+Thumbs.db
+.wrangler/
+node_modules/
+.env
+.env.*

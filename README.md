@@ -18,7 +18,7 @@ Configured for **Cloudflare Pages** via [`wrangler.toml`](./wrangler.toml) (`pag
 
 - **CLI Deploy:**
   ```bash
-  npx wrangler pages deploy ./public --project-name=ronak-portfolio
+  npx wrangler pages deploy ./public --project-name=ronak-jain-portfolio
   ```
 - **Git Integration (Pages):**
   - **Framework preset:** `None`

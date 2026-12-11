@@ -4,26 +4,23 @@ Interactive scroll-pinned 3D WebGL portfolio built with vanilla HTML/CSS, ES mod
 
 ## Local Development
 
-Serve the repository over HTTP (required for ES modules and the `three` import map):
+Serve `public/` over HTTP (required for ES modules and the `three` import map):
 
 ```bash
-python -m http.server 8080
+python -m http.server 8080 -d public
 ```
 
 Then open `http://localhost:8080`.
 
-## Cloudflare Deployment
+## Cloudflare Pages Deployment
 
-Configured for **Cloudflare Workers Static Assets** via [`wrangler.toml`](./wrangler.toml), [`.assetsignore`](./.assetsignore), and [`_headers`](./_headers):
+Configured for **Cloudflare Pages** via [`wrangler.toml`](./wrangler.toml) (`pages_build_output_dir = "./public"`):
 
-- **Workers Builds (Git Integration):**
-  - Build command: *(leave empty)*
-  - Deploy command: `npx wrangler deploy`
-- **CLI:**
+- **CLI Deploy:**
   ```bash
-  npx wrangler deploy
+  npx wrangler pages deploy ./public --project-name=ronak-portfolio
   ```
-- **Classic Cloudflare Pages (if not using `wrangler deploy`):**
-  - Build command: *(leave empty)*
-  - Build output directory: `.`
-  - Deploy command: `npx wrangler pages deploy .`
+- **Git Integration (Pages):**
+  - **Framework preset:** `None`
+  - **Build command:** *(leave empty)*
+  - **Build output directory:** `public`

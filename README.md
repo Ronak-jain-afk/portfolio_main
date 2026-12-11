@@ -12,19 +12,18 @@ python -m http.server 8080
 
 Then open `http://localhost:8080`.
 
-## Cloudflare Pages Deployment
+## Cloudflare Deployment
 
-This is a static zero-build site configured for Cloudflare Pages via [`wrangler.toml`](./wrangler.toml) and [`_headers`](./_headers).
+Configured for **Cloudflare Workers Static Assets** via [`wrangler.toml`](./wrangler.toml), [`.assetsignore`](./.assetsignore), and [`_headers`](./_headers):
 
-### Option 1: Git Integration (Cloudflare Dashboard)
-1. Connect the `Ronak-jain-afk/portfolio_main` repository in **Workers & Pages → Create → Pages → Connect to Git**.
-2. Set:
-   - **Framework preset:** `None`
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `.`
-3. Deploy.
-
-### Option 2: Wrangler CLI
-```bash
-npx wrangler pages deploy .
-```
+- **Workers Builds (Git Integration):**
+  - Build command: *(leave empty)*
+  - Deploy command: `npx wrangler deploy`
+- **CLI:**
+  ```bash
+  npx wrangler deploy
+  ```
+- **Classic Cloudflare Pages (if not using `wrangler deploy`):**
+  - Build command: *(leave empty)*
+  - Build output directory: `.`
+  - Deploy command: `npx wrangler pages deploy .`
